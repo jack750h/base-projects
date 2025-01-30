@@ -30,7 +30,7 @@ REFERENCES [dbo].[AccessLevel] ([AccessID])
 GO
 ALTER TABLE [dbo].[Login] CHECK CONSTRAINT [FK_Login_AccessLevel]
 GO
-ALTER   PROCEDURE [dbo].[spCreateAccount]
+CREATE   PROCEDURE [dbo].[spCreateAccount]
 	@Username VARCHAR(50),
 	@FirstName VARCHAR(100),
 	@LastName VARCHAR(100),
@@ -48,7 +48,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spDoesUsernameExist]
+CREATE   PROCEDURE [dbo].[spDoesUsernameExist]
 	@Username VARCHAR(50)
 AS
 BEGIN
@@ -60,7 +60,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spEditAccountAndPassword]
+CREATE   PROCEDURE [dbo].[spEditAccountAndPassword]
 	@UserID INT,
 	@FirstName VARCHAR(100),
 	@LastName VARCHAR(100),
@@ -86,7 +86,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spEditAccountNoPassword]
+CREATE   PROCEDURE [dbo].[spEditAccountNoPassword]
 	@UserID INT,
 	@FirstName VARCHAR(100),
 	@LastName VARCHAR(100),
@@ -110,7 +110,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spGetAccount]
+CREATE   PROCEDURE [dbo].[spGetAccount]
 	@UserID INT
 AS
 BEGIN
@@ -140,7 +140,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spGetAccounts]
+CREATE   PROCEDURE [dbo].[spGetAccounts]
 AS
 BEGIN
 	BEGIN TRY
@@ -167,7 +167,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spUpdateLoginTime]
+CREATE   PROCEDURE [dbo].[spUpdateLoginTime]
 	@DateTime DATETIME,
 	@UserID INT
 AS
@@ -188,7 +188,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER PROCEDURE [dbo].[spUpdateSecretKey]
+CREATE PROCEDURE [dbo].[spUpdateSecretKey]
 	@UserID INT,
 	@Key VARCHAR(MAX)
 AS
@@ -201,7 +201,7 @@ BEGIN
 	END CATCH
 END
 GO
-ALTER   PROCEDURE [dbo].[spValidateUser]
+CREATE   PROCEDURE [dbo].[spValidateUser]
 	@Username VARCHAR(50),
 	@Password VARCHAR(MAX)
 AS
